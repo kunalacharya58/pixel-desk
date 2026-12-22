@@ -6,7 +6,7 @@ This note is a handoff for a new developer or AI assistant. Read it with `README
 
 Pixel Desk is a small installable web app/PWA for turning a spare Android phone into an always-on desk display. It draws calm, cute pixel-art scenes on a real **64 × 64 canvas** and scales that canvas with nearest-neighbor rendering so the pixels stay crisp.
 
-The visual direction is dark and uncluttered, like a small ambient gadget: compact silhouettes, clear pixel shapes, a restrained palette with a few warm or cool highlights, and slow, gentle motion. Avoid busy layouts, harsh flashing, rapid jitter, or large bright areas that would be uncomfortable on an always-on/OLED screen. Prefer original characters and motifs rather than recognizable copyrighted characters or logos.
+The visual direction is dark and uncluttered, like a small ambient gadget: compact silhouettes, clear pixel shapes, a restrained palette with a few warm or cool highlights, and slow, gentle motion. Prefer near-black or other dark backgrounds whenever they suit the scene, matching Sleepy Cat, Aquarium, and Campfire; reserve brighter backgrounds for cases where the scene needs them. Avoid busy layouts, harsh flashing, rapid jitter, or large bright areas that would be uncomfortable on an always-on/OLED screen. Prefer original characters and motifs rather than recognizable copyrighted characters or logos.
 
 ## How the app is arranged
 
@@ -50,7 +50,7 @@ The Netlify site and source repository are separate concerns. The GitHub repo is
 5. In the library's **Add animation** dialog, select the file. The live preview must load before publishing. Enter a display name of 1–48 characters and the passphrase. Source files are limited to **128 KiB**.
 6. To replace or remove a custom scene, choose it in the add dialog or use its **×** tile button. These operations need the same passphrase. Changes are saved remotely and do not require a Netlify redeploy.
 
-Custom modules may use the shared absolute helper import shown above; the preview worker resolves it to the app's local helper. Keep modules self-contained otherwise, and avoid external network dependencies.
+For uploadable modules, always use the shared absolute helper import `/animations/pixel-tools.js` shown above. Do not use a relative import such as `./pixel-tools.js`: uploaded module previews load from a `blob:` URL, where relative imports cannot resolve. The preview worker rewrites the absolute helper path to the app's local helper. Keep modules self-contained otherwise, and avoid external network dependencies.
 
 ## Adding a built-in scene
 
