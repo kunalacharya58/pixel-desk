@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex,nofollow">
+<title>Animations · Pixel Desk</title>
+<link rel="stylesheet" href="./manage.css">
+</head>
+<body>
+<main class="library-shell">
+  <a class="back-link" href="./">← Back to Pixel Desk</a>
+  <header class="library-header">
+    <div>
+      <p class="eyebrow">PIXEL DESK · SCENE LIBRARY</p>
+      <h1>Your animations<span>.</span></h1>
+      <p class="intro">Browse every scene. Add a new animation or remove one of your custom scenes.</p>
+    </div>
+    <button id="openAdd" class="add-button" type="button" aria-haspopup="dialog" aria-controls="addDialog">
+      <span aria-hidden="true">+</span><span>Add animation</span>
+    </button>
+  </header>
+  <p id="libraryStatus" class="library-status" role="status" aria-live="polite">Loading animations…</p>
+  <section id="animationGrid" class="animation-grid" aria-label="Available animations"></section>
+</main>
+
+<dialog id="addDialog" class="modal" aria-labelledby="addTitle">
+  <form id="addForm" class="modal-card">
+    <header class="modal-header">
+      <div>
+        <p class="eyebrow">NEW SCENE</p>
+        <h2 id="addTitle">Add an animation<span>.</span></h2>
+      </div>
+      <button id="closeAdd" class="icon-button" type="button" aria-label="Close">×</button>
+    </header>
+    <label class="field">
+      <span>Replace a custom animation <small>(optional)</small></span>
+      <select id="replaceAnimation">
+        <option value="">Add as a new animation</option>
+      </select>
+    </label>
+    <label class="field">
+      <span>Display name</span>
+      <input id="animationName" type="text" maxlength="48" autocomplete="off" required>
+    </label>
+    <label class="field">
+      <span>Animation file</span>
+      <input id="moduleFile" type="file" accept=".js,text/javascript" required>
+      <small>Choose a .js module (maximum 128 KB). Its preview appears below.</small>
+    </label>
+    <section class="file-preview" aria-label="Selected animation preview">
+      <div class="preview-canvas-wrap">
+        <canvas id="filePreview" width="64" height="64" aria-label="Animation preview"></canvas>
+      </div>
+      <div>
+        <strong id="previewFileName">No file selected</strong>
+        <p id="previewDescription">Choose a JavaScript module to preview it here.</p>
+      </div>
+    </section>
+    <label class="field">
+      <span>Upload passphrase</span>
+      <input id="passphrase" type="password" autocomplete="off" required>
+      <small>Checked by the server; it is not saved in this browser.</small>
+    </label>
+    <p id="addStatus" class="dialog-status" role="status" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button id="cancelAdd" class="secondary-button" type="button">Cancel</button>
+      <button id="publishButton" class="primary-button" type="submit" disabled>Add animation</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="deleteDialog" class="modal" aria-labelledby="deleteTitle">
+  <form id="deleteForm" class="modal-card">
+    <header class="modal-header">
+      <div>
+        <p class="eyebrow">REMOVE SCENE</p>
+        <h2 id="deleteTitle">Delete animation<span>?</span></h2>
+      </div>
+      <button id="closeDelete" class="icon-button" type="button" aria-label="Close">×</button>
+    </header>
+    <p class="delete-copy">Remove <strong id="deleteName"></strong> from the shared animation library? This cannot be undone.</p>
+    <label class="field">
+      <span>Upload passphrase</span>
+      <input id="deletePassphrase" type="password" autocomplete="off" required>
+    </label>
+    <p id="deleteStatus" class="dialog-status" role="status" aria-live="polite"></p>
+    <div class="modal-actions">
+      <button id="cancelDelete" class="secondary-button" type="button">Cancel</button>
+      <button id="confirmDelete" class="danger-button" type="submit">Delete animation</button>
+    </div>
+  </form>
+</dialog>
+<script type="module" src="./manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "id":"./", "name":"Pixel Desk", "short_name":"Pixel Desk",
+  "description":"A tiny animated pixel-art companion for your desk.",
+  "start_url":"./", "scope":"./", "display":"standalone",
+  "background_color":"#000000", "theme_color":"#000000",
+  "icons":[
+    {"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},
+    {"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"}
+  ]
+}

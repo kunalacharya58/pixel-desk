@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="description" content="A tiny animated pixel-art companion for your desk.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<title>Pixel Desk</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<main id="display" aria-label="Animated pixel-art display">
+  <canvas id="screen" width="64" height="64" aria-label="64 by 64 pixel animated scene"></canvas>
+</main>
+<a class="manage-link" href="./manage.html" aria-label="Manage animations" title="Manage animations">Manage</a>
+<button id="showControls" class="show-controls" aria-label="Open display controls" title="Display controls"><span>···</span></button>
+<section id="controls" aria-label="Display controls" hidden>
+  <header><div><h1>Pixel Desk<span>.</span></h1><p>64 × 64 • your little desk companion</p></div><button id="close" class="icon-btn" aria-label="Hide controls">×</button></header>
+  <div class="options playback-options">
+    <label class="option"><span>Auto-change animations</span><input id="rotate" type="checkbox"><i></i></label>
+    <div id="rotationSetting" class="rotation-setting" hidden>
+      <label for="rotationSeconds">Change scenes every</label>
+      <div><input id="rotationSeconds" type="number" min="1" max="900" step="1" inputmode="numeric"><span>seconds</span></div>
+    </div>
+    <p id="autoChangeInfo" class="mode-description" role="status" aria-live="polite" hidden>
+      Auto-change is on. The current animation plays first, then scenes rotate every <span id="rotationSummary">45</span> seconds.
+    </p>
+  </div>
+  <section id="scenePicker" class="scene-picker" aria-labelledby="scenePickerTitle">
+    <div class="scene-picker-heading">
+      <h2 id="scenePickerTitle">Choose one animation</h2>
+      <p>It stays on your display until you choose another.</p>
+    </div>
+    <div id="scenes" class="scenes" aria-label="Choose an animation"></div>
+  </section>
+  <div class="options">
+    <label class="option"><span>Keep screen awake</span><input id="awake" type="checkbox"><i></i></label>
+    <label class="brightness" for="brightness"><span>Display brightness</span><output id="level">100%</output></label>
+    <input id="brightness" type="range" min="20" max="100" step="5" value="100">
+  </div>
+  <button id="fullscreen" class="primary">Enter fullscreen <span aria-hidden="true">⛶</span></button>
+  <p class="hint" id="hint" role="status">Tap the artwork to show or hide controls.</p>
+</section>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
