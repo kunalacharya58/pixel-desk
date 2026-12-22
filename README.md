@@ -2,6 +2,8 @@
 
 A small progressive web app with a genuine 64 × 64 canvas, nearest-neighbor rendering, and three built-in pixel-art animations. A Netlify Function and Netlify Blobs provide the shared catalog and persistent custom animation storage.
 
+For a concise handoff covering the architecture and animation-authoring conventions, see [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md).
+
 ## Display and animation library
 
 The display lives at `/`. Use **Manage** in its upper-left corner to open `/manage.html`, the combined animation library and authoring page. The library shows previews of built-in and custom scenes. Use **Add animation** to choose a JavaScript file, preview it in the dialog, set its display name, and publish it. You can optionally replace a custom animation or delete one with its **×** button. The three built-in animations cannot be deleted or replaced.
