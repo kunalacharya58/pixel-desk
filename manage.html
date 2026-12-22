@@ -61,7 +61,10 @@
     </section>
     <label class="field">
       <span>Upload passphrase</span>
-      <input id="passphrase" type="password" autocomplete="off" required>
+      <div class="password-input">
+        <input id="passphrase" type="password" autocomplete="off" required>
+        <button id="togglePassphrase" class="password-toggle" type="button" aria-controls="passphrase" aria-label="Show upload passphrase" aria-pressed="false">Show</button>
+      </div>
       <small>Checked by the server; it is not saved in this browser.</small>
     </label>
     <p id="addStatus" class="dialog-status" role="status" aria-live="polite"></p>
@@ -84,7 +87,10 @@
     <p class="delete-copy">Remove <strong id="deleteName"></strong> from the shared animation library? This cannot be undone.</p>
     <label class="field">
       <span>Upload passphrase</span>
-      <input id="deletePassphrase" type="password" autocomplete="off" required>
+      <div class="password-input">
+        <input id="deletePassphrase" type="password" autocomplete="off" required>
+        <button id="toggleDeletePassphrase" class="password-toggle" type="button" aria-controls="deletePassphrase" aria-label="Show upload passphrase" aria-pressed="false">Show</button>
+      </div>
     </label>
     <p id="deleteStatus" class="dialog-status" role="status" aria-live="polite"></p>
     <div class="modal-actions">

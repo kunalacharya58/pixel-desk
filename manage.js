@@ -40,6 +40,14 @@ function setDeleteStatus(message,state='') {
   status.dataset.state=state;
 }
 
+function setPassphraseVisibility(inputId,buttonId,visible,label) {
+  $(inputId).type=visible?'text':'password';
+  const button=$(buttonId);
+  button.textContent=visible?'Hide':'Show';
+  button.setAttribute('aria-label',`${visible?'Hide':'Show'} ${label}`);
+  button.setAttribute('aria-pressed',String(visible));
+}
+
 function updatePublishButton() {
   $('publishButton').disabled=!apiAvailable||uploading||!localPreviewSource;
 }
@@ -378,6 +386,7 @@ function openDeleteDialog(animation) {
   deleteTarget=animation;
   $('deleteName').textContent=animation.name;
   $('deletePassphrase').value='';
+  setPassphraseVisibility('deletePassphrase','toggleDeletePassphrase',false,'upload passphrase');
   setDeleteStatus('');
   $('deleteDialog').showModal();
   $('deletePassphrase').focus();
@@ -413,6 +422,7 @@ async function submitDelete(event) {
     setDeleteStatus(error.message||'Could not delete this animation.','error');
   }finally{
     $('deletePassphrase').value='';
+    setPassphraseVisibility('deletePassphrase','toggleDeletePassphrase',false,'upload passphrase');
     $('confirmDelete').disabled=false;
   }
 }
@@ -474,6 +484,7 @@ async function submitAdd(event) {
   }finally{
     uploading=false;
     $('passphrase').value='';
+    setPassphraseVisibility('passphrase','togglePassphrase',false,'upload passphrase');
     updatePublishButton();
   }
 }
@@ -506,6 +517,7 @@ function startPreviewLoop() {
 
 $('openAdd').addEventListener('click',()=>{
   $('addForm').reset();
+  setPassphraseVisibility('passphrase','togglePassphrase',false,'upload passphrase');
   replaceSelect.value='';
   clearLocalPreview();
   if(apiAvailable)setAddStatus('Choose a JavaScript animation module to preview it.');
@@ -517,6 +529,7 @@ $('closeAdd').addEventListener('click',()=>$('addDialog').close());
 $('cancelAdd').addEventListener('click',()=>$('addDialog').close());
 $('addDialog').addEventListener('close',()=>{
   $('addForm').reset();
+  setPassphraseVisibility('passphrase','togglePassphrase',false,'upload passphrase');
   clearLocalPreview();
   setAddStatus('');
 });
@@ -526,12 +539,19 @@ $('moduleFile').addEventListener('change',()=>{
   loadLocalPreview(file);
 });
 $('addForm').addEventListener('submit',submitAdd);
+$('togglePassphrase').addEventListener('click',()=>{
+  setPassphraseVisibility('passphrase','togglePassphrase',$('passphrase').type==='password','upload passphrase');
+});
 $('closeDelete').addEventListener('click',()=>$('deleteDialog').close());
 $('cancelDelete').addEventListener('click',()=>$('deleteDialog').close());
 $('deleteDialog').addEventListener('close',()=>{
   $('deletePassphrase').value='';
+  setPassphraseVisibility('deletePassphrase','toggleDeletePassphrase',false,'upload passphrase');
   deleteTarget=null;
   setDeleteStatus('');
+});
+$('toggleDeletePassphrase').addEventListener('click',()=>{
+  setPassphraseVisibility('deletePassphrase','toggleDeletePassphrase',$('deletePassphrase').type==='password','upload passphrase');
 });
 $('deleteForm').addEventListener('submit',submitDelete);
 
