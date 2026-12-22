@@ -1,7 +1,6 @@
 import { randomUUID, timingSafeEqual } from 'node:crypto';
 import { getStore } from '@netlify/blobs';
 
-const store = getStore({name:'pixel-desk-animations',consistency:'strong'});
 const catalogKey = 'catalog.json';
 const maxSourceBytes = 128 * 1024;
 const reservedIds = new Set(['cat', 'aquarium', 'campfire']);
@@ -18,7 +17,7 @@ function jsonResponse(data, status=200) {
   });
 }
 
-async function readCatalog() {
+async function readCatalog(store) {
   const catalog=await store.get(catalogKey,{type:'json'});
   if(catalog===null)return [];
   if(!Array.isArray(catalog))throw new Error('Stored animation catalog is invalid.');
@@ -37,6 +36,8 @@ function isAuthorized(request) {
 
 export default async function handler(request) {
   try {
+    // Netlify refreshes the Blobs context per invocation, so don't retain its token across warm requests.
+    const store = getStore({name:'pixel-desk-animations',consistency:'strong'});
     const url=new URL(request.url);
     if(request.method==='GET'){
       const id=url.searchParams.get('id');
@@ -52,7 +53,7 @@ export default async function handler(request) {
           }
         });
       }
-      return jsonResponse(await readCatalog());
+      return jsonResponse(await readCatalog(store));
     }
 
     if(request.method!=='POST'&&request.method!=='DELETE'){
@@ -74,7 +75,7 @@ export default async function handler(request) {
       if(typeof id!=='string'||!idPattern.test(id)||reservedIds.has(id)){
         return jsonResponse({error:'Invalid animation selected for deletion.'},400);
       }
-      const catalog=await readCatalog();
+      const catalog=await readCatalog(store);
       const existing=catalog.find(item=>item&&item.id===id);
       if(!existing)return jsonResponse({error:'Animation not found.'},404);
       await store.setJSON(catalogKey,catalog.filter(item=>item&&item.id!==id));
@@ -101,7 +102,7 @@ export default async function handler(request) {
       return jsonResponse({error:'Animation module exceeds the 128 KB limit.'},413);
     }
 
-    const catalog=await readCatalog();
+    const catalog=await readCatalog(store);
     let id;
     if(typeof replaceId==='string'&&replaceId){
       if(!catalog.some(item=>item&&item.id===replaceId))return jsonResponse({error:'Animation selected for replacement was not found.'},404);
