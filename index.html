@@ -27,6 +27,10 @@
   </section>
   <div class="control-panel">
     <header><div><h1>Pixel Desk<span>.</span></h1><p>64 × 64 • your little desk companion</p></div><button id="close" class="icon-btn" aria-label="Hide controls">×</button></header>
+    <div class="options brightness-options">
+      <label class="brightness" for="brightness"><span>Display brightness</span><output id="level">100%</output></label>
+      <input id="brightness" type="range" min="20" max="100" step="5" value="100">
+    </div>
     <div class="options playback-options">
       <label class="option"><span>Auto-change animations</span><input id="rotate" type="checkbox"><i></i></label>
       <label id="shuffleOption" class="option" hidden><span>Shuffle animations</span><input id="shuffle" type="checkbox"><i></i></label>
@@ -40,8 +44,6 @@
     </div>
     <div class="options settings-options">
       <label class="option"><span>Keep screen awake</span><input id="awake" type="checkbox"><i></i></label>
-      <label class="brightness" for="brightness"><span>Display brightness</span><output id="level">100%</output></label>
-      <input id="brightness" type="range" min="20" max="100" step="5" value="100">
     </div>
     <button id="fullscreen" class="primary">Enter fullscreen <span aria-hidden="true">⛶</span></button>
     <p class="hint" id="hint" role="status">Tap the artwork to show or hide controls.</p>
