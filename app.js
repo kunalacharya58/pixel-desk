@@ -90,7 +90,9 @@ function start() {
     save();
   }
   function updatePlaybackMode(){
-    $('scenePicker').hidden=prefs.rotate;
+    $('scenePickerDescription').textContent=prefs.rotate?
+      'It plays first, then scenes rotate at the selected interval.':
+      'It stays on your display until you choose another.';
     $('rotationSetting').hidden=!prefs.rotate;
     $('autoChangeInfo').hidden=!prefs.rotate;
     $('rotationSummary').textContent=String(prefs.rotationSeconds);
