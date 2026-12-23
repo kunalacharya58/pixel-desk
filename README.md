@@ -6,11 +6,11 @@ For a concise handoff covering the architecture and animation-authoring conventi
 
 ## Display and animation library
 
-The display lives at `/`. Use **Manage** in its upper-left corner to open `/manage.html`, the combined animation library and authoring page. The library shows previews of built-in and custom scenes. Use **Add animation** to choose a JavaScript file, preview it in the dialog, set its display name, and publish it. You can optionally replace a custom animation or delete one with its **×** button. The three built-in animations cannot be deleted or replaced.
+The display lives at `/`. Use the menu icon in its upper-left corner to open `/manage.html`, the combined animation library and authoring page. The library shows previews of built-in and custom scenes. Use **Add animation** to choose a JavaScript file, preview it in the dialog, set its display name, and publish it. You can optionally replace a custom animation or delete one with its **×** button. The three built-in animations cannot be deleted or replaced.
 
 The management page is public, but only the server-side passphrase check allows publishing, replacing, or deleting. The passphrase is sent over HTTPS for each change and is never saved in browser storage.
 
-In the display controls, turn **Auto-change animations** on to rotate scenes at the chosen interval (1–900 seconds), or leave it off to choose one animation that stays on the display. The animation picker stays visible in either mode. Enable **Shuffle animations** to cycle through a randomized order without repeats; when it is off, scenes play in their usual sequence.
+In the display controls, select animations in the picker to form a playback pool. One selected animation plays on its own; selecting two or more rotates them at the chosen interval (1–900 seconds). **Select all** selects every animation; **Deselect all** resets the pool to the first animation. **Shuffle animations** randomizes the rotation order without repeats. After you customize the pool, newly added animations stay out until selected; existing users who already rotate all animations keep new animations included until they customize their pool.
 
 ## Deploy on Netlify
 

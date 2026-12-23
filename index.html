@@ -15,15 +15,18 @@
 <main id="display" aria-label="Animated pixel-art display">
   <canvas id="screen" width="64" height="64" aria-label="64 by 64 pixel animated scene"></canvas>
 </main>
-<a class="manage-link" href="./manage.html" aria-label="Manage animations" title="Manage animations">Manage</a>
+<a class="manage-link" href="./manage.html" aria-label="Manage animations" title="Manage animations"><span class="manage-icon" aria-hidden="true"><span></span><span></span><span></span></span></a>
 <button id="showControls" class="show-controls" aria-label="Open display controls" title="Display controls"><span>···</span></button>
 <section id="controls" aria-label="Display controls" hidden>
   <section id="scenePicker" class="scene-picker" aria-labelledby="scenePickerTitle">
     <div class="scene-picker-heading">
-      <h2 id="scenePickerTitle">Choose one animation</h2>
-      <p id="scenePickerDescription">It stays on your display until you choose another.</p>
+      <div>
+        <h2 id="scenePickerTitle">Choose animations</h2>
+        <p id="scenePickerDescription" role="status" aria-live="polite">1 animation selected. Auto-change is off.</p>
+      </div>
+      <button id="toggleAllScenes" class="selection-action" type="button">Select all</button>
     </div>
-    <div id="scenes" class="scenes" aria-label="Choose an animation"></div>
+    <div id="scenes" class="scenes" aria-label="Select animations to play"></div>
   </section>
   <div class="control-panel">
     <header><div><h1>Pixel Desk<span>.</span></h1><p>64 × 64 • your little desk companion</p></div><button id="close" class="icon-btn" aria-label="Hide controls">×</button></header>
@@ -32,15 +35,11 @@
       <input id="brightness" type="range" min="20" max="100" step="5" value="100">
     </div>
     <div class="options playback-options">
-      <label class="option"><span>Auto-change animations</span><input id="rotate" type="checkbox"><i></i></label>
       <label id="shuffleOption" class="option" hidden><span>Shuffle animations</span><input id="shuffle" type="checkbox"><i></i></label>
       <div id="rotationSetting" class="rotation-setting" hidden>
         <label for="rotationSeconds">Change scenes every</label>
         <div><input id="rotationSeconds" type="number" min="1" max="900" step="1" inputmode="numeric"><span>seconds</span></div>
       </div>
-      <p id="autoChangeInfo" class="mode-description" role="status" aria-live="polite" hidden>
-        Auto-change is on. The current animation plays first, then scenes rotate every <span id="rotationSummary">45</span> seconds.
-      </p>
     </div>
     <div class="options settings-options">
       <label class="option"><span>Keep screen awake</span><input id="awake" type="checkbox"><i></i></label>
