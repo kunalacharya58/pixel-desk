@@ -23,6 +23,7 @@ The Netlify site and source repository are separate concerns. The GitHub repo is
 ## Display behavior
 
 - Auto-change is off by default. The scene picker stays visible in either mode; when auto-change is on, scenes rotate at the selected interval.
+- Shuffle is off by default. When enabled with auto-change, scenes play in a randomized order without repeats before reshuffling; when disabled, they play in sequence.
 - The rotation interval is a whole number from **1 to 900 seconds**, defaulting to 45 seconds. Preferences are saved in local storage.
 - The display also supports brightness (canvas opacity), fullscreen, and Screen Wake Lock when the browser supports it.
 - The subtle display credit and clearer library-page credit read `Developed by @jarvis7698`, in a Lucida Console-style typeface, at 14px.

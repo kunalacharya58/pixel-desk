@@ -6,7 +6,7 @@ const $=id=>document.getElementById(id);
 const canvas=$('screen'),ctx=canvas.getContext('2d',{alpha:false});
 ctx.imageSmoothingEnabled=false;
 const MAX_ROTATION_SECONDS=15*60;
-const defaults={sceneId:'cat',rotate:false,rotationSeconds:45,awake:true,brightness:100};
+const defaults={sceneId:'cat',rotate:false,shuffle:false,rotationSeconds:45,awake:true,brightness:100};
 
 async function loadCustomScenes() {
   if(location.protocol==='file:')return {scenes:[],failed:false};
@@ -61,6 +61,7 @@ function start() {
   prefs.brightness=Math.max(20,Math.min(100,Number(prefs.brightness)||100));
   prefs.rotationSeconds=Number.isSafeInteger(prefs.rotationSeconds)&&prefs.rotationSeconds>=1&&prefs.rotationSeconds<=MAX_ROTATION_SECONDS?prefs.rotationSeconds:defaults.rotationSeconds;
   prefs.rotate=Boolean(prefs.rotate);
+  prefs.shuffle=Boolean(prefs.shuffle);
   prefs.awake=Boolean(prefs.awake);
 
   const save=()=>{try{localStorage.setItem('pixel-desk-v1',JSON.stringify(prefs))}catch{}};
@@ -69,7 +70,7 @@ function start() {
     Promise.resolve();
   let selectedScene=scenes.findIndex(scene=>scene.id===prefs.sceneId);
   if(selectedScene<0)selectedScene=0;
-  let startTime=performance.now(),lastFrame=-Infinity,lastChange=startTime,hideTimer,lock=null,pendingLock=false;
+  let startTime=performance.now(),lastFrame=-Infinity,lastChange=startTime,hideTimer,lock=null,pendingLock=false,shuffleQueue=[];
   let customScenesReady=false;
   const controls=$('controls'),showBtn=$('showControls');
   const sceneButtons=[];
@@ -82,14 +83,27 @@ function start() {
     sceneButtons.push(button);
   }
   scenes.forEach(addSceneButton);
-  function choose(index){
+  function choose(index,preserveShuffleQueue=false){
     selectedScene=(index+scenes.length)%scenes.length;
     prefs.sceneId=scenes[selectedScene].id;
     startTime=lastChange=performance.now();
+    if(!preserveShuffleQueue)shuffleQueue=[];
     sceneButtons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===selectedScene)));
     save();
   }
+  function nextSceneIndex(){
+    if(!prefs.shuffle||scenes.length<2)return selectedScene+1;
+    if(!shuffleQueue.length){
+      shuffleQueue=Array.from({length:scenes.length},(_,index)=>index).filter(index=>index!==selectedScene);
+      for(let index=shuffleQueue.length-1;index>0;index--){
+        const swapIndex=Math.floor(Math.random()*(index+1));
+        [shuffleQueue[index],shuffleQueue[swapIndex]]=[shuffleQueue[swapIndex],shuffleQueue[index]];
+      }
+    }
+    return shuffleQueue.pop();
+  }
   function updatePlaybackMode(){
+    $('shuffleOption').hidden=!prefs.rotate;
     $('scenePickerDescription').textContent=prefs.rotate?
       'It plays first, then scenes rotate at the selected interval.':
       'It stays on your display until you choose another.';
@@ -123,7 +137,9 @@ function start() {
     }catch{hint('Fullscreen unavailable. Install from your browser menu instead.')}
   }
   function render(now){
-    if(customScenesReady&&prefs.rotate&&now-lastChange>=prefs.rotationSeconds*1000)choose(selectedScene+1);
+    if(customScenesReady&&prefs.rotate&&scenes.length>1&&now-lastChange>=prefs.rotationSeconds*1000){
+      choose(nextSceneIndex(),prefs.shuffle);
+    }
     if(now-lastFrame>=1000/12){
       try{scenes[selectedScene].draw(ctx,(now-startTime)/1000)}
       catch(error){
@@ -147,6 +163,13 @@ function start() {
     prefs.rotate=event.target.checked;
     lastChange=performance.now();
     updatePlaybackMode();
+    save();
+  };
+  $('shuffle').checked=prefs.shuffle;
+  $('shuffle').onchange=event=>{
+    prefs.shuffle=event.target.checked;
+    shuffleQueue=[];
+    lastChange=performance.now();
     save();
   };
   updatePlaybackMode();

@@ -10,7 +10,7 @@ The display lives at `/`. Use **Manage** in its upper-left corner to open `/mana
 
 The management page is public, but only the server-side passphrase check allows publishing, replacing, or deleting. The passphrase is sent over HTTPS for each change and is never saved in browser storage.
 
-In the display controls, turn **Auto-change animations** on to rotate scenes at the chosen interval (1–900 seconds), or leave it off to choose one animation that stays on the display. The animation picker stays visible in either mode.
+In the display controls, turn **Auto-change animations** on to rotate scenes at the chosen interval (1–900 seconds), or leave it off to choose one animation that stays on the display. The animation picker stays visible in either mode. Enable **Shuffle animations** to cycle through a randomized order without repeats; when it is off, scenes play in their usual sequence.
 
 ## Deploy on Netlify
 
